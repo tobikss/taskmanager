@@ -10,7 +10,7 @@ class Task extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'title', 'description', 'status', 'priority', 'due_date', 'user_id', 'category_id'
+        'title', 'description', 'status', 'priority', 'due_date', 'user_id', 'category_id', 'attachment'
     ];
 
     protected $casts = [

@@ -36,17 +36,17 @@ class TaskController extends Controller
             'priority' => 'required|in:low,medium,high',
             'due_date' => 'nullable|date',
             'category_id' => 'nullable|exists:categories,id',
+            'attachment' => 'nullable|file|max:2048',
         ]);
 
-        Task::create([
-            'title' => $request->title,
-            'description' => $request->description,
-            'status' => $request->status,
-            'priority' => $request->priority,
-            'due_date' => $request->due_date,
-            'category_id' => $request->category_id,
-            'user_id' => Auth::id(),
-        ]);
+        $data = $request->except('attachment');
+        $data['user_id'] = Auth::id();
+
+        if ($request->hasFile('attachment')) {
+            $data['attachment'] = $request->file('attachment')->store('attachments', 'public');
+        }
+
+        Task::create($data);
 
         return redirect()->route('tasks.index')->with('success', __('messages.task_created'));
     }
@@ -75,9 +75,16 @@ class TaskController extends Controller
             'priority' => 'required|in:low,medium,high',
             'due_date' => 'nullable|date',
             'category_id' => 'nullable|exists:categories,id',
+            'attachment' => 'nullable|file|max:2048',
         ]);
 
-        $task->update($request->all());
+        $data = $request->except('attachment');
+
+        if ($request->hasFile('attachment')) {
+            $data['attachment'] = $request->file('attachment')->store('attachments', 'public');
+        }
+
+        $task->update($data);
 
         return redirect()->route('tasks.index')->with('success', __('messages.task_updated'));
     }

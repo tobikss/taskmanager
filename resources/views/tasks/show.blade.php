@@ -1,3 +1,5 @@
+@use('Illuminate\Support\Facades\Storage')
+
 @extends('layouts.app')
 
 @section('content')
@@ -36,7 +38,14 @@
             <p class="mt-1 text-gray-700">{{ $task->description }}</p>
         </div>
         @endif
-
+        @if($task->attachment)
+        <div class="mb-4">
+            <span class="text-sm font-medium text-gray-500">Pielikums:</span>
+            <a href="{{ Storage::url($task->attachment) }}" target="_blank" class="ml-2 text-indigo-600 hover:underline">
+                Apskatīt failu
+            </a>
+        </div>
+        @endif
         <div class="flex gap-3 mt-6">
             <a href="{{ route('tasks.edit', $task) }}" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
                 {{ __('messages.edit') }}

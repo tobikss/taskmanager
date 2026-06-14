@@ -15,7 +15,7 @@
     @foreach($tasks as $task)
     <div class="bg-white rounded shadow p-4 flex justify-between items-center">
         <div>
-            <h2 class="font-semibold text-lg">{{ $task->title }}</h2>
+            <a href="{{ route('tasks.show', $task) }}" class="font-semibold text-lg hover:text-indigo-600">{{ $task->title }}</a>
             <p class="text-sm text-gray-500">
                 @if($task->category)
                     <span class="inline-block px-2 py-0 rounded text-white text-xs" style="background-color: {{ $task->category->color }}">

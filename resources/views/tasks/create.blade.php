@@ -5,7 +5,7 @@
     <h1 class="text-2xl font-bold mb-6">{{ __('messages.create') }} {{ __('messages.task') }}</h1>
 
     <div class="bg-white rounded shadow p-6">
-        <form method="POST" action="{{ route('tasks.store') }}">
+      <form method="POST" action="{{ route('tasks.store') }}" enctype="multipart/form-data">
             @csrf
 
             <div class="mb-4">
@@ -52,7 +52,10 @@
                     @endforeach
                 </select>
             </div>
-
+            <div class="mb-6">
+                <label class="block text-sm font-medium mb-1">Pielikums</label>
+                <input type="file" name="attachment" class="w-full border rounded px-3 py-2">
+            </div>
             <div class="flex gap-3">
                 <button type="submit" class="bg-indigo-600 text-white px-6 py-2 rounded hover:bg-indigo-700">
                     {{ __('messages.save') }}
