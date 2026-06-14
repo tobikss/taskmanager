@@ -11,29 +11,29 @@
     <nav class="bg-white shadow mb-6">
         <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
             <div class="flex items-center gap-6">
-                <a href="{{ route('tasks.index') }}" class="font-bold text-xl text-indigo-600">TaskManager</a>
+                <a href="{{ route('tasks.index') }}" class="font-bold text-xl text-violet-600">TaskManager</a>
                 @auth
-                <a href="{{ route('tasks.index') }}" class="text-gray-600 hover:text-indigo-600">{{ __('messages.tasks') }}</a>
-                <a href="{{ route('categories.index') }}" class="text-gray-600 hover:text-indigo-600">{{ __('messages.categories') }}</a>
+                <a href="{{ route('tasks.index') }}" class="text-gray-600 hover:text-violet-600">{{ __('messages.tasks') }}</a>
+                <a href="{{ route('categories.index') }}" class="text-gray-600 hover:text-violet-600">{{ __('messages.categories') }}</a>
                 @if(auth()->user()->isAdmin())
-                <a href="{{ route('admin.index') }}" class="text-gray-600 hover:text-indigo-600">{{ __('messages.admin') }}</a>
+                <a href="{{ route('admin.index') }}" class="text-gray-600 hover:text-violet-600">{{ __('messages.admin') }}</a>
                 @endif
                 @endauth
             </div>
             <div class="flex items-center gap-4">
                 <form method="POST" action="{{ route('language.switch', 'lv') }}">
                     @csrf
-                    <button type="submit" class="text-sm {{ app()->getLocale() == 'lv' ? 'font-bold text-indigo-600' : 'text-gray-500' }}">LV</button>
+                    <button type="submit" class="text-sm {{ app()->getLocale() == 'lv' ? 'font-bold text-violet-600' : 'text-gray-500' }}">LV</button>
                 </form>
                 <form method="POST" action="{{ route('language.switch', 'en') }}">
                     @csrf
-                    <button type="submit" class="text-sm {{ app()->getLocale() == 'en' ? 'font-bold text-indigo-600' : 'text-gray-500' }}">EN</button>
+                    <button type="submit" class="text-sm {{ app()->getLocale() == 'en' ? 'font-bold text-violet-600' : 'text-gray-500' }}">EN</button>
                 </form>
                 @auth
-                <a href="{{ route('profile.edit') }}" class="text-gray-600 hover:text-indigo-600">{{ __('messages.profile') }}</a>
+                <a href="{{ route('profile.edit') }}" class="text-gray-600 hover:text-violet-600">{{ __('messages.profile') }}</a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="text-gray-600 hover:text-indigo-600">{{ __('messages.logout') }}</button>
+                    <button type="submit" class="text-gray-600 hover:text-violet-600">{{ __('messages.logout') }}</button>
                 </form>
                 @endauth
             </div>
@@ -41,7 +41,7 @@
     </nav>
     <main class="max-w-7xl mx-auto px-4">
         @if(session('success'))
-        <div class="bg-green-100 text-green-800 px-4 py-3 rounded mb-4">
+        <div class="bg-green-100 text-green-800 px-4 py-3 rounded-lg mb-4">
             {{ session('success') }}
         </div>
         @endif
