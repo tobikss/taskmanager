@@ -9,9 +9,9 @@ class LanguageController extends Controller
     public function switch(Request $request, $locale)
     {
         if (in_array($locale, ['en', 'lv'])) {
-            session(['locale' => $locale]);
+            $request->session()->put('locale', $locale);
+            $request->session()->save();
         }
-
-        return redirect()->back();
+        return redirect()->to(route('tasks.index'));
     }
 }

@@ -21,8 +21,14 @@
                 @endauth
             </div>
             <div class="flex items-center gap-4">
-                <a href="{{ route('language.switch', 'lv') }}" class="text-sm {{ app()->getLocale() == 'lv' ? 'font-bold text-indigo-600' : 'text-gray-500' }}">LV</a>
-                <a href="{{ route('language.switch', 'en') }}" class="text-sm {{ app()->getLocale() == 'en' ? 'font-bold text-indigo-600' : 'text-gray-500' }}">EN</a>
+                <form method="POST" action="{{ route('language.switch', 'lv') }}">
+                    @csrf
+                    <button type="submit" class="text-sm {{ app()->getLocale() == 'lv' ? 'font-bold text-indigo-600' : 'text-gray-500' }}">LV</button>
+                </form>
+                <form method="POST" action="{{ route('language.switch', 'en') }}">
+                    @csrf
+                    <button type="submit" class="text-sm {{ app()->getLocale() == 'en' ? 'font-bold text-indigo-600' : 'text-gray-500' }}">EN</button>
+                </form>
                 @auth
                 <a href="{{ route('profile.edit') }}" class="text-gray-600 hover:text-indigo-600">{{ __('messages.profile') }}</a>
                 <form method="POST" action="{{ route('logout') }}">

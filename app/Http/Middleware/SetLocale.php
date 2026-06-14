@@ -9,8 +9,10 @@ class SetLocale
 {
     public function handle(Request $request, Closure $next)
     {
-        $locale = session('locale', 'lv');
-        app()->setLocale($locale);
+        $locale = $request->session()->get('locale', 'lv');
+        if (in_array($locale, ['en', 'lv'])) {
+            app()->setLocale($locale);
+        }
         return $next($request);
     }
 }

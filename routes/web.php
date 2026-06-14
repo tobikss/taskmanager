@@ -30,5 +30,5 @@ Route::middleware(['auth', \App\Http\Middleware\AdminMiddleware::class])->group(
     Route::get('/admin', [AdminController::class, 'index'])->name('admin.index');
     Route::patch('/admin/users/{user}/role', [AdminController::class, 'updateUserRole'])->name('admin.updateUserRole');
 });
-Route::get('/language/{locale}', [LanguageController::class, 'switch'])->name('language.switch');
+Route::POST('/language/{locale}', [LanguageController::class, 'switch'])->name('language.switch');
 require __DIR__.'/auth.php';
