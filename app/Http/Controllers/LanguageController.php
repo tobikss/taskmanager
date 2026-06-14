@@ -12,6 +12,6 @@ class LanguageController extends Controller
             $request->session()->put('locale', $locale);
             $request->session()->save();
         }
-        return redirect()->to(route('tasks.index'));
+        return redirect()->back();
     }
 }
