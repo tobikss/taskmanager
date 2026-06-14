@@ -41,8 +41,9 @@
         @if($task->attachment)
         <div class="mb-4">
             <span class="text-sm font-medium text-gray-500">Pielikums:</span>
-            <a href="{{ Storage::url($task->attachment) }}" target="_blank" class="ml-2 text-indigo-600 hover:underline">
-                Apskatīt failu
+           <a href="{{ asset('storage/' . $task->attachment) }}" target="_blank" class="ml-2 text-violet-600 hover:underline">
+    Apskatīt failu
+        </a>
             </a>
         </div>
         @endif
