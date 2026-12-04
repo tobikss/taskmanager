@@ -50,7 +50,7 @@ document.querySelectorAll('.status-select').forEach(function(select) {
     select.addEventListener('change', function() {
         var id = this.dataset.id;
         var status = this.value;
-        fetch('/taskmanager/public/tasks/' + id + '/status', {
+        fetch('{{ url('tasks') }}/' + id + '/status', {
             method: 'PATCH',
             headers: {
                 'Content-Type': 'application/json',

@@ -99,6 +99,9 @@ class TaskController extends Controller
     public function updateStatus(Request $request, Task $task)
     {
         $this->authorize('update', $task);
+        $request->validate([
+            'status' => 'required|in:pending,in_progress,completed',
+        ]);
         $task->update(['status' => $request->status]);
         return response()->json(['success' => true]);
     }
