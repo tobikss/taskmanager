@@ -6,6 +6,8 @@ use App\Models\Task;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class TaskController extends Controller
@@ -23,7 +25,7 @@ class TaskController extends Controller
 
     public function create()
     {
-        $categories = Category::all();
+        $categories = Category::where('user_id', Auth::id())->get();
         return view('tasks.create', compact('categories'));
     }
 
@@ -35,8 +37,8 @@ class TaskController extends Controller
             'status' => 'required|in:pending,in_progress,completed',
             'priority' => 'required|in:low,medium,high',
             'due_date' => 'nullable|date',
-            'category_id' => 'nullable|exists:categories,id',
-            'attachment' => 'nullable|file|max:2048',
+            'category_id' => ['nullable', Rule::exists('categories', 'id')->where('user_id', Auth::id())],
+            'attachment' => 'nullable|file|mimes:jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,txt|max:2048',
         ]);
 
         $data = $request->except('attachment');
@@ -60,7 +62,7 @@ class TaskController extends Controller
     public function edit(Task $task)
     {
         $this->authorize('update', $task);
-        $categories = Category::all();
+        $categories = Category::where('user_id', $task->user_id)->get();
         return view('tasks.edit', compact('task', 'categories'));
     }
 
@@ -74,13 +76,16 @@ class TaskController extends Controller
             'status' => 'required|in:pending,in_progress,completed',
             'priority' => 'required|in:low,medium,high',
             'due_date' => 'nullable|date',
-            'category_id' => 'nullable|exists:categories,id',
-            'attachment' => 'nullable|file|max:2048',
+            'category_id' => ['nullable', Rule::exists('categories', 'id')->where('user_id', $task->user_id)],
+            'attachment' => 'nullable|file|mimes:jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,txt|max:2048',
         ]);
 
         $data = $request->except('attachment');
 
         if ($request->hasFile('attachment')) {
+            if ($task->attachment) {
+                Storage::disk('public')->delete($task->attachment);
+            }
             $data['attachment'] = $request->file('attachment')->store('attachments', 'public');
         }
 

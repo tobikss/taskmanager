@@ -8,8 +8,8 @@
     <table class="w-full">
         <thead class="bg-gray-50">
             <tr>
-                <th class="text-left px-4 py-3 text-sm font-medium">Vārds</th>
-                <th class="text-left px-4 py-3 text-sm font-medium">Email</th>
+                <th class="text-left px-4 py-3 text-sm font-medium">{{ __('messages.name') }}</th>
+                <th class="text-left px-4 py-3 text-sm font-medium">{{ __('messages.email') }}</th>
                 <th class="text-left px-4 py-3 text-sm font-medium">{{ __('messages.tasks') }}</th>
                 <th class="text-left px-4 py-3 text-sm font-medium">{{ __('messages.role') }}</th>
                 <th class="text-left px-4 py-3 text-sm font-medium">{{ __('messages.actions') }}</th>
@@ -46,7 +46,7 @@
         <thead class="bg-gray-50">
             <tr>
                 <th class="text-left px-4 py-3 text-sm font-medium">{{ __('messages.title') }}</th>
-                <th class="text-left px-4 py-3 text-sm font-medium">Lietotājs</th>
+                <th class="text-left px-4 py-3 text-sm font-medium">{{ __('messages.user') }}</th>
                 <th class="text-left px-4 py-3 text-sm font-medium">{{ __('messages.status') }}</th>
                 <th class="text-left px-4 py-3 text-sm font-medium">{{ __('messages.priority') }}</th>
             </tr>

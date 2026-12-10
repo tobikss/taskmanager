@@ -6,7 +6,7 @@
 <div class="max-w-2xl mx-auto">
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold">{{ $task->title }}</h1>
-        <a href="{{ route('tasks.index') }}" class="text-gray-600 hover:underline">← Atpakaļ</a>
+        <a href="{{ route('tasks.index') }}" class="text-gray-600 hover:underline">← {{ __('messages.back') }}</a>
     </div>
 
     <div class="bg-white rounded shadow p-6">
@@ -40,11 +40,8 @@
         @endif
         @if($task->attachment)
         <div class="mb-4">
-            <span class="text-sm font-medium text-gray-500">Pielikums:</span>
-           <a href="{{ asset('storage/' . $task->attachment) }}" target="_blank" class="ml-2 text-violet-600 hover:underline">
-    Apskatīt failu
-        </a>
-            </a>
+            <span class="text-sm font-medium text-gray-500">{{ __('messages.attachment') }}:</span>
+            <a href="{{ asset('storage/' . $task->attachment) }}" target="_blank" class="ml-2 text-violet-600 hover:underline">{{ __('messages.view_file') }}</a>
         </div>
         @endif
         <div class="flex gap-3 mt-6">

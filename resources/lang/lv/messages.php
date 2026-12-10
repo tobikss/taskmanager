@@ -37,4 +37,13 @@ return [
     'profile' => 'Profils',
     'no_tasks' => 'Nav uzdevumu',
     'confirm_delete' => 'Vai tiešām dzēst?',
+    'attachment' => 'Pielikums',
+    'current_file' => 'Pašreizējais fails',
+    'view_file' => 'Apskatīt failu',
+    'back' => 'Atpakaļ',
+    'color' => 'Krāsa',
+    'name' => 'Vārds',
+    'email' => 'E-pasts',
+    'user' => 'Lietotājs',
+    'no_categories' => 'Nav kategoriju',
 ];

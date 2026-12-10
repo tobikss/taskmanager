@@ -16,7 +16,7 @@
             </div>
 
             <div class="mb-6">
-                <label class="block text-sm font-medium mb-1">Krāsa</label>
+                <label class="block text-sm font-medium mb-1">{{ __('messages.color') }}</label>
                 <input type="color" name="color" value="{{ old('color', '#3498db') }}" class="h-10 w-20 border rounded">
             </div>
 

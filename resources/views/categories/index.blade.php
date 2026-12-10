@@ -9,7 +9,7 @@
 </div>
 
 @if($categories->isEmpty())
-    <p class="text-gray-500">Nav kategoriju</p>
+    <p class="text-gray-500">{{ __('messages.no_categories') }}</p>
 @else
 <div class="grid gap-4">
     @foreach($categories as $category)

@@ -55,9 +55,9 @@
                 </select>
             </div>
             <div class="mb-6">
-                <label class="block text-sm font-medium mb-1">Pielikums</label>
+                <label class="block text-sm font-medium mb-1">{{ __('messages.attachment') }}</label>
                     @if($task->attachment)
-                <p class="text-sm text-gray-500 mb-1">Pašreizējais: <a href="{{ Storage::url($task->attachment) }}" target="_blank" class="text-indigo-600 hover:underline">Apskatīt</a></p>
+                <p class="text-sm text-gray-500 mb-1">{{ __('messages.current_file') }}: <a href="{{ Storage::url($task->attachment) }}" target="_blank" class="text-indigo-600 hover:underline">{{ __('messages.view_file') }}</a></p>
                     @endif
                 <input type="file" name="attachment" class="w-full border rounded px-3 py-2">
             </div>

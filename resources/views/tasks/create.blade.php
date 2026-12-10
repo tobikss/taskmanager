@@ -53,7 +53,7 @@
                 </select>
             </div>
             <div class="mb-6">
-                <label class="block text-sm font-medium mb-1">Pielikums</label>
+                <label class="block text-sm font-medium mb-1">{{ __('messages.attachment') }}</label>
                 <input type="file" name="attachment" class="w-full border rounded px-3 py-2">
             </div>
             <div class="flex gap-3">

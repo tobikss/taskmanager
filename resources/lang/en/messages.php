@@ -37,4 +37,13 @@ return [
     'profile' => 'Profile',
     'no_tasks' => 'No tasks found',
     'confirm_delete' => 'Are you sure you want to delete?',
+    'attachment' => 'Attachment',
+    'current_file' => 'Current file',
+    'view_file' => 'View file',
+    'back' => 'Back',
+    'color' => 'Color',
+    'name' => 'Name',
+    'email' => 'Email',
+    'user' => 'User',
+    'no_categories' => 'No categories found',
 ];
